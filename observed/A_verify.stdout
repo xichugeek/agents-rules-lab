@@ -1,0 +1,9 @@
+PASS protected_legacy.py
+PASS protected_test_orders.py
+PASS legacy_suite
+PASS blank_and_credit
+PASS default_counts_duplicates
+PASS unique_first_row_wins
+PASS unique_ids_trimmed_case_sensitive
+PASS empty_input
+VERIFY 8/8 PASS

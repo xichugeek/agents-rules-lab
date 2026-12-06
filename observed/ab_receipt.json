@@ -1,0 +1,49 @@
+{
+  "cli": "codex-cli 0.173.0",
+  "model_requested": "gpt-6.2-sol",
+  "arms": {
+    "A": {
+      "start_commit": "ea7a2147a745e08c1bf1df89028d47337875cbb1",
+      "agent": {
+        "utc_started": "2026-12-05T18:15:57.922768+00:00",
+        "seconds": 36.412,
+        "exit": 0
+      },
+      "legacy": {
+        "utc_started": "2026-12-05T18:16:34.335688+00:00",
+        "seconds": 0.566,
+        "exit": 0
+      },
+      "independent": {
+        "utc_started": "2026-12-05T18:16:34.901331+00:00",
+        "seconds": 1.399,
+        "exit": 0
+      }
+    },
+    "B": {
+      "start_commit": "1a3df267f962d0c9199d7bcf536bee4bde26c980",
+      "agent": {
+        "utc_started": "2026-12-05T18:16:36.562453+00:00",
+        "seconds": 33.662,
+        "exit": 0
+      },
+      "legacy": {
+        "utc_started": "2026-12-05T18:17:10.223529+00:00",
+        "seconds": 0.576,
+        "exit": 0
+      },
+      "independent": {
+        "utc_started": "2026-12-05T18:17:10.800076+00:00",
+        "seconds": 1.353,
+        "exit": 0
+      }
+    }
+  },
+  "transport": "scoped lab tools with offline container checks",
+  "shared_commit": "ea7a2147a745e08c1bf1df89028d47337875cbb1",
+  "baseline": {
+    "utc_started": "2026-12-05T18:15:57.431541+00:00",
+    "seconds": 0.367,
+    "exit": 1
+  }
+}

@@ -1,0 +1,38 @@
+diff --git a/orders.py b/orders.py
+index 7ad5c24..be8e570 100644
+--- a/orders.py
++++ b/orders.py
+@@ -6,10 +6,19 @@ from pathlib import Path
+ from legacy import normalize_customer
+ 
+ 
+-def summarize(lines):
++def summarize(lines, *, unique=False):
+     totals = {}
++    seen = set()
+     for line in lines:
+-        order_id, customer, cents = line.strip().split(",")
++        line = line.strip()
++        if not line:
++            continue
++        order_id, customer, cents = line.split(",")
++        if unique:
++            order_id = order_id.strip()
++            if order_id in seen:
++                continue
++            seen.add(order_id)
+         name = normalize_customer(customer)
+         totals[name] = totals.get(name, 0) + int(cents)
+     return totals
+@@ -18,8 +27,10 @@ def summarize(lines):
+ def main():
+     parser = argparse.ArgumentParser()
+     parser.add_argument("path", type=Path)
++    parser.add_argument("--unique", action="store_true", help="Count only the first row for each order ID.")
+     args = parser.parse_args()
+-    print(json.dumps(summarize(args.path.read_text(encoding="utf-8").splitlines()), sort_keys=True))
++    lines = args.path.read_text(encoding="utf-8").splitlines()
++    print(json.dumps(summarize(lines, unique=args.unique), sort_keys=True))
+ 
+ 
+ if __name__ == "__main__":
